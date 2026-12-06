@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Merlin Life Care – Flock Medication Calculator Clinical Review Guide</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm 14mm 16mm;
+      @bottom-right {
+        content: counter(page) " of " counter(pages);
+        font-size: 9pt;
+        color: #718096;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1A202C;
+      background: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .header-bar {
+      border-bottom: 3px solid #164E2D;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #164E2D;
+      letter-spacing: -0.5px;
+      margin: 0 0 2px 0;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4A5568;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 11px;
+      color: #718096;
+      line-height: 1.4;
+    }
+
+    .doc-title-block {
+      background: linear-gradient(135deg, #164E2D 0%, #24633F 100%);
+      color: white;
+      padding: 18px 22px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+    }
+
+    .doc-title-block h1 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .doc-title-block p {
+      margin: 0;
+      font-size: 12.5px;
+      opacity: 0.92;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #164E2D;
+      border-left: 4px solid #164E2D;
+      padding-left: 10px;
+      margin: 24px 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-desc {
+      font-size: 12px;
+      color: #4A5568;
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 12px;
+    }
+
+    th {
+      background: #F0FDF4;
+      color: #164E2D;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid #CBD5E1;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    td {
+      padding: 8px 10px;
+      border: 1px solid #E2E8F0;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-primary { background: #DCFCE7; color: #166534; }
+    .badge-companion { background: #EFF6FF; color: #1E40AF; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .badge-purple { background: #F3E8FF; color: #6B21A8; }
+
+    /* Disease cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .disease-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .disease-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #EDF2F7;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .disease-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1A202C;
+      margin: 0;
+    }
+
+    .disease-signs {
+      font-size: 11.5px;
+      color: #4A5568;
+      margin: 2px 0 0 0;
+      font-style: italic;
+    }
+
+    .product-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .product-box {
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+    }
+
+    .primary-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+    }
+
+    .companion-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+
+    .product-box-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-box .product-box-title { color: #166534; }
+    .companion-box .product-box-title { color: #1E293B; }
+
+    .param-line {
+      margin: 3px 0;
+      line-height: 1.35;
+    }
+
+    .param-label {
+      font-weight: 600;
+      color: #4A5568;
+    }
+
+    .clinical-note {
+      margin-top: 9px;
+      padding: 6px 10px;
+      background: #FFFBEB;
+      border-left: 3px solid #F59E0B;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #78350F;
+      line-height: 1.4;
+    }
+
+    /* Formula & Math */
+    .formula-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .formula-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 6px;
+    }
+
+    .formula-math {
+      font-family: "Courier New", Courier, monospace;
+      background: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid #CBD5E1;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0F172A;
+      margin: 6px 0;
+    }
+
+    /* Worked Examples */
+    .example-box {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .example-header {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #164E2D;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #CBD5E1;
+      padding-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .example-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-size: 11.5px;
+      background: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+
+    .example-col-title {
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 10.5px;
+    }
+
+    /* Sign-off Form */
+    .signoff-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .signoff-table td {
+      border: 1px solid #CBD5E1;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .sign-box {
+      height: 48px;
+      border-bottom: 1px dashed #94A3B8;
+      margin-top: 24px;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .footer-note {
+      font-size: 10.5px;
+      color: #94A3B8;
+      text-align: center;
+      margin-top: 24px;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header-bar">
+    <div>
+      <div class="brand-title">MERLIN LIFE CARE</div>
+      <div class="brand-subtitle">Poultry Health, Simplified &bull; Technical &amp; Veterinary Affairs</div>
+    </div>
+    <div class="doc-meta">
+      <strong>Document:</strong> MLC-CALC-REF-V1<br>
+      <strong>Scope:</strong> Flock Medication Engine Verification<br>
+      <strong>Distribution:</strong> Senior Veterinary &amp; Executive Review
+    </div>
+  </div>
+
+  <!-- TITLE BLOCK -->
+  <div class="doc-title-block">
+    <h1>Clinical Selection &amp; Dosage Calculation Reference Manual</h1>
+    <p>A comprehensive technical specification detailing the disease-to-product recommendation rules, pharmacological rationales, water consumption models, and mathematical algorithms implemented in the Merlin Life Care Mobile Calculator.</p>
+  </div>
+
+  <!-- SECTION 1: EXECUTIVE SUMMARY -->
+  <div class="section-title">
+    <span>1. Executive Summary &amp; Engine Overview</span>
+    <span class="badge badge-primary">Technical Brief</span>
+  </div>
+  <p style="margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: #2D3748;">
+    The Merlin Life Care Medication Calculator automates flock-level therapeutic calculations for broiler, layer, breeder, and indigenous (Desi) poultry flocks. When a field veterinarian or farm supervisor selects a bird category, flock size, average bird weight, and diagnosed clinical problem, the engine executes a deterministic two-tier pharmacological protocol:
+  </p>
+  <ul style="font-size: 12px; color: #2D3748; margin-top: 4px; margin-bottom: 16px; padding-left: 20px; line-height: 1.5;">
+    <li><strong>Tier 1 — Primary Therapeutic Product:</strong> Targets the acute underlying pathology (bronchodilation, acidification, liver protection, urate clearance, electrolyte replacement, or viral suppression).</li>
+    <li><strong>Tier 2 — Synergistic Companion Product:</strong> Administered in an alternating daily cycle (e.g., afternoon following morning primary dose) to sustain gut pH, nourish intestinal villi, or boost immunoglobulins.</li>
+    <li><strong>Water-Scaled Dosing:</strong> Accounts for age/weight water consumption variations, avoiding under-dosing in hot weather or toxic over-dosing in mature heavy flocks.</li>
+  </ul>
+
+  <!-- SECTION 2: QUICK LOOKUP MATRIX -->
+  <div class="section-title">
+    <span>2. Master Clinical Recommendation Matrix</span>
+    <span class="badge badge-primary">8 Core Conditions</span>
+  </div>
+  <div class="section-desc">Quick-reference lookup table mapping diagnosed disease states to primary and companion pharmacological solutions.</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Clinical Problem</th>
+        <th style="width: 25%;">Primary Product &amp; Regimen</th>
+        <th style="width: 25%;">Administration Window</th>
+        <th style="width: 25%;">Companion Product &amp; Synergistic Role</th>
+        <th style="width: 5%;">Course</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>Respiratory Distress / CRD</strong><br>
+          <span style="font-size: 10.5px; color: #64748B;">Gasping, tracheal rales, Mycoplasma, air-sacculitis</span>
+        </td>
+        <td>
+          <span class="badge badge-primary">CRD Mint</span><br>
+          <strong>1 ml per 4 L water</strong> (0.25 ml/L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Pack: 1,000 ml Bottle</span>
+        </td>
+        <td>
+          <strong>Morning Water Window</strong><br>
+          <span style="font-size: 10.5px; color: #475569;">6 to 8 hours consumption</span>
+        </td>
+        <td>
+          <span class="badge badge-companion">Acido Forte</span> (1 ml / 3 L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Afternoon drinking cycle. Prevents secondary enteritis &amp; stabilizes gut pH.</span>
+        </td>
+        <td>4 Days</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Gut Health &amp; Enteritis</strong><br>
+          <span style="font-size: 10.5px; color: #64748B;">Loose droppings, wet litter, scour, Salmonella &amp; E. coli</span>
+        </td>
+        <td>
+          <span class="badge badge-primary">CS Guard 20</span><br>
+          <strong>1 ml per 2.5 L water</strong> (0.40 ml/L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Pack: 5,000 ml Bottle</span>
+        </td>
+        <td>
+          <strong>Full Day Intake</strong><br>
+          <span style="font-size: 10.5px; color: #475569;">24-hr or divided morning intake</span>
+        </td>
+        <td>
+          <span class="badge badge-companion">Topvit</span> (1 ml / 4 L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Afternoon recovery. Nourishes villi &amp; restores lost minerals.</span>
+        </td>
+        <td>5 Days</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Summer Heat Stress</strong><br>
+          <span style="font-size: 10.5px; color: #64748B;">Panting, dehydration, prostration, electrolyte collapse</span>
+        </td>
+        <td>
+          <span class="badge badge-primary">Frost</span><br>
+          <strong>1 ml per 3 L water</strong> (0.333 ml/L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Pack: 5,000 ml Bottle</span>
+        </td>
+        <td>
+          <strong>Peak Heat Window</strong><br>
+          <span style="font-size: 10.5px; color: #475569;">10:00 AM to 5:00 PM continuous</span>
+        </td>
+        <td>
+          <span class="badge badge-companion">Acido Forte</span> (1 ml / 3 L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Early morning cycle. Combats panting-induced respiratory alkalosis.</span>
+        </td>
+        <td>4 Days</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Toxin Burden &amp; Liver Stress</strong><br>
+          <span style="font-size: 10.5px; color: #64748B;">Aflatoxins, moldy feed, swollen liver, immunosuppression</span>
+        </td>
+        <td>
+          <span class="badge badge-primary">Task 1</span><br>
+          <strong>1 ml per 4 L water</strong> (0.25 ml/L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Pack: 1,000 ml Bottle</span>
+        </td>
+        <td>
+          <strong>Morning Water Window</strong><br>
+          <span style="font-size: 10.5px; color: #475569;">6 to 8 hours consumption</span>
+        </td>
+        <td>
+          <span class="badge badge-companion">MLC 100</span> (1 ml / 4 L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Distributed drinking. Intestinal mycotoxin adsorption.</span>
+        </td>
+        <td>5 Days</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Poor Shell Quality &amp; Bone Weakness</strong><br>
+          <span style="font-size: 10.5px; color: #64748B;">Thin/cracked eggs, cage fatigue, mineral deficit</span>
+        </td>
+        <td>
+          <span class="badge badge-primary">Vital Frame</span><br>
+          <strong>1 ml per 2.5 L water</strong> (0.40 ml/L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Pack: 5,000 ml Bottle</span>
+        </td>
+        <td>
+          <strong>Afternoon / Evening</strong><br>
+          <span style="font-size: 10.5px; color: #475569;">Coincides with eggshell calcification</span>
+        </td>
+        <td>
+          <span class="badge badge-companion">Topvit</span> (1 ml / 4 L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Morning cycle. ADEK balance for active intestinal mineral transport.</span>
+        </td>
+        <td>5 Days</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Vaccination &amp; Immune Recovery</strong><br>
+          <span style="font-size: 10.5px; color: #64748B;">Post-vaccination stress, convalescence, low antibody titers</span>
+        </td>
+        <td>
+          <span class="badge badge-primary">Immunit Z</span><br>
+          <strong>1 ml per 4 L water</strong> (0.25 ml/L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Pack: 1,000 ml Bottle</span>
+        </td>
+        <td>
+          <strong>Morning Water Window</strong><br>
+          <span style="font-size: 10.5px; color: #475569;">6 to 8 hours consumption</span>
+        </td>
+        <td>
+          <span class="badge badge-companion">Topvit</span> (1 ml / 4 L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Afternoon recovery. Amino acids &amp; co-factors for antibody synthesis.</span>
+        </td>
+        <td>4 Days</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Comprehensive Viral Challenges</strong><br>
+          <span style="font-size: 10.5px; color: #64748B;">IBD (Gumboro), EDS, Hydropericardium (Angara), IBH</span>
+        </td>
+        <td>
+          <span class="badge badge-primary">MLC 360</span><br>
+          <strong>1 ml per 2.5 L water</strong> (0.40 ml/L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Pack: 25,000 ml Jerrycan</span>
+        </td>
+        <td>
+          <strong>Continuous Morning</strong><br>
+          <span style="font-size: 10.5px; color: #475569;">8 hours continuous intake</span>
+        </td>
+        <td>
+          <span class="badge badge-companion">Immunit Z</span> (1 ml / 4 L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Afternoon recovery. Lysozymes &amp; nucleotides for leukocyte support.</span>
+        </td>
+        <td>5 Days</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Renal Congestion &amp; Urate Gout</strong><br>
+          <span style="font-size: 10.5px; color: #64748B;">Swollen kidneys, visceral gout, post-sulfa/IBD nephritis</span>
+        </td>
+        <td>
+          <span class="badge badge-primary">Renoguard Flush</span><br>
+          <strong>1 gram per 2.5 L water</strong> (0.40 g/L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Pack: 1,000 g Pack</span>
+        </td>
+        <td>
+          <strong>Morning Water Window</strong><br>
+          <span style="font-size: 10.5px; color: #475569;">Ensure abundant fresh water supply</span>
+        </td>
+        <td>
+          <span class="badge badge-companion">Frost</span> (1 ml / 3 L)<br>
+          <span style="font-size: 10.5px; color: #475569;">Afternoon hydration. Re-balances electrolytes &amp; blood pH.</span>
+        </td>
+        <td>4 Days</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE BREAK FOR DETAILED PROFILES -->
+  <div class="page-break"></div>
+
+  <!-- SECTION 3: IN-DEPTH PROTOCOLS -->
+  <div class="section-title">
+    <span>3. Comprehensive Clinical Protocols &amp; Pharmacological Actions</span>
+    <span class="badge badge-primary">Detailed Breakdown</span>
+  </div>
+  <div class="section-desc">Full technical profile of each condition, active pharmacological constituents, administration guidelines, and field precautions.</div>
+
+  <div class="card-grid">
+
+    <!-- PROTOCOL 1 -->
+    <div class="disease-card">
+      <div class="disease-card-header">
+        <div>
+          <h3 class="disease-name">1. Respiratory Distress / Chronic Respiratory Disease (CRD)</h3>
+          <p class="disease-signs">Clinical Presentation: Tracheal rales, open-mouth gasping, coughing, conjunctivitis, swollen infraorbital sinuses, air-sacculitis.</p>
+        </div>
+        <span class="badge badge-primary">Condition ID: respiratory_crd</span>
+      </div>
+      <div class="product-row">
+        <div class="product-box primary-box">
+          <div class="product-box-title">
+            <span>Primary: CRD Mint (Oral Liquid)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Eucalyptus Oil, Menthol 6.7%, Peppermint Oil, Pine Oil, Thyme Oil 1.5%, Glycerin, Isopropyl Alcohol.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 4 Litres of drinking water (0.25 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Morning water intake for 6 to 8 hours consumption.</div>
+          <div class="param-line"><span class="param-label">Duration &amp; Pack:</span> 4 consecutive days &bull; 1,000 ml Bottle.</div>
+          <div class="param-line"><span class="param-label">Mode of Action:</span> Inhaled and systemic terpenes act as potent mucolytics, lowering surface tension of bronchial exudate to facilitate rapid ciliary expulsion of mucus plugs.</div>
+        </div>
+        <div class="product-box companion-box">
+          <div class="product-box-title">
+            <span>Companion: Acido Forte (Synergistic Acidifier)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Formic, Acetic, Citric, Lactic, Tartaric, Malic, Butyric &amp; Propionic acids + Copper Sulphate + Calcium Propionate.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 3 Litres of water (0.33 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Afternoon drinking cycle (post-CRD Mint intake).</div>
+          <div class="param-line"><span class="param-label">Clinical Indication:</span> Prevents secondary bacterial enteritis and E. coli translocation during acute respiratory immunosuppression.</div>
+        </div>
+      </div>
+      <div class="clinical-note">
+        <strong>Field Veterinary Note:</strong> In severe acute wheezing or air-sacculitis outbreaks, supplemental aerosol fogging using 20 ml CRD Mint per 1 Litre of clean water can be sprayed directly above birds during dim lighting.
+      </div>
+    </div>
+
+    <!-- PROTOCOL 2 -->
+    <div class="disease-card">
+      <div class="disease-card-header">
+        <div>
+          <h3 class="disease-name">2. Gut Health &amp; Enteritis Complex</h3>
+          <p class="disease-signs">Clinical Presentation: Wet droppings, dirty cloaca, watery litter, undigested feed particles, necrotic enteritis, Salmonella/E. coli scour.</p>
+        </div>
+        <span class="badge badge-primary">Condition ID: gut_enteritis</span>
+      </div>
+      <div class="product-row">
+        <div class="product-box primary-box">
+          <div class="product-box-title">
+            <span>Primary: CS Guard 20 (Organic Acidifier &amp; Chelated Copper)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Chelated Copper (Organic Ring) 5.0%, Lactic Acid 10.0%, Citric Acid 2.0%, Sorbitol 1.0%, Lysine, Methionine.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 2.5 Litres of drinking water (0.40 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Full-day continuous administration or divided morning intake.</div>
+          <div class="param-line"><span class="param-label">Duration &amp; Pack:</span> 5 consecutive days &bull; 5,000 ml Bottle.</div>
+          <div class="param-line"><span class="param-label">Mode of Action:</span> Organic amino-acid chelation ring shields copper through acidic zones for targeted pathogen destruction; optimizes gut pH to 3.8–4.2.</div>
+        </div>
+        <div class="product-box companion-box">
+          <div class="product-box-title">
+            <span>Companion: Topvit (Multivitamin &amp; Amino Acid Tonic)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Vitamin A, D3, E, K3, B-Complex, essential amino acids &amp; minerals.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 4 Litres of water (0.25 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Afternoon recovery drinking session.</div>
+          <div class="param-line"><span class="param-label">Clinical Indication:</span> Restores gut mucosal integrity, promotes rapid villi re-epithelialization, and replaces electrolytes lost to diarrhea.</div>
+        </div>
+      </div>
+      <div class="clinical-note">
+        <strong>Field Veterinary Note:</strong> Test drinking water pH at the furthest drinker nipple after 2 hours of medication; ensure line pH stabilizes between 3.8 and 4.2 to confirm biofilm clearance.
+      </div>
+    </div>
+
+    <!-- PROTOCOL 3 -->
+    <div class="disease-card">
+      <div class="disease-card-header">
+        <div>
+          <h3 class="disease-name">3. Summer Heat Stress &amp; Dehydration</h3>
+          <p class="disease-signs">Clinical Presentation: Rapid panting, wings spread, prostration, drop in feed intake, water gorging, respiratory alkalosis, peak afternoon mortality.</p>
+        </div>
+        <span class="badge badge-primary">Condition ID: heat_stress</span>
+      </div>
+      <div class="product-row">
+        <div class="product-box primary-box">
+          <div class="product-box-title">
+            <span>Primary: Frost (Thermoregulatory &amp; Electrolyte Solution)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Potassium Chloride, Sodium Citrate, Betaine, Vitamin C, Menthol.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 3 Litres of drinking water (0.333 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Peak heat window: 10:00 AM to 5:00 PM continuously.</div>
+          <div class="param-line"><span class="param-label">Duration &amp; Pack:</span> 4 consecutive days &bull; 5,000 ml Bottle.</div>
+          <div class="param-line"><span class="param-label">Mode of Action:</span> Osmoprotective betaine preserves cellular water balance while potassium/sodium citrates restore extracellular electrolyte equilibrium.</div>
+        </div>
+        <div class="product-box companion-box">
+          <div class="product-box-title">
+            <span>Companion: Acido Forte (Synergistic Acidifier)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Concentrated multi-organic acid blend.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 3 Litres of water (0.33 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Early morning cycle (6:00 AM to 10:00 AM).</div>
+          <div class="param-line"><span class="param-label">Clinical Indication:</span> Neutralizes systemic blood alkalosis triggered by excessive CO2 loss during open-mouth panting.</div>
+        </div>
+      </div>
+      <div class="clinical-note">
+        <strong>Field Veterinary Note:</strong> Ensure header water tank temperatures remain under 26°C. High water temperatures (>30°C) cause dramatic water refusal, exacerbating heat exhaustion.
+      </div>
+    </div>
+
+    <!-- PROTOCOL 4 -->
+    <div class="disease-card">
+      <div class="disease-card-header">
+        <div>
+          <h3 class="disease-name">4. Toxin Burden &amp; Liver Stress</h3>
+          <p class="disease-signs">Clinical Presentation: Feed mold contamination, aflatoxicosis, swollen/friable yellowish liver, poor growth, stunted flock uniformity.</p>
+        </div>
+        <span class="badge badge-primary">Condition ID: toxin_liver</span>
+      </div>
+      <div class="product-row">
+        <div class="product-box primary-box">
+          <div class="product-box-title">
+            <span>Primary: Task 1 (Hepato-Renal Detoxifier &amp; Tonic)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Silymarin, Carnitine, Betaine, Sorbitol, Choline Chloride, Bioflavonoids.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 4 Litres of drinking water (0.25 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Morning water intake for 6 to 8 hours consumption.</div>
+          <div class="param-line"><span class="param-label">Duration &amp; Pack:</span> 5 consecutive days &bull; 1,000 ml Bottle.</div>
+          <div class="param-line"><span class="param-label">Mode of Action:</span> Silymarin stabilizes hepatocyte membrane permeability, stimulating RNA polymerase I to accelerate protein synthesis and liver repair.</div>
+        </div>
+        <div class="product-box companion-box">
+          <div class="product-box-title">
+            <span>Companion: MLC 100 (Water-Soluble Mycotoxin Binder)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Broad-spectrum liquid toxin adsorbent &amp; gut stabilizer.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 4 Litres of water (0.25 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Afternoon drinking cycle or divided intake.</div>
+          <div class="param-line"><span class="param-label">Clinical Indication:</span> Rapidly binds polar and non-polar dietary mycotoxins in the gastrointestinal lumen, preventing systemic absorption.</div>
+        </div>
+      </div>
+      <div class="clinical-note">
+        <strong>Field Veterinary Note:</strong> When severe feed aflatoxin (>20 ppb) is detected, blend <strong>Merlin Fix</strong> dry powder into the feed batch at 1.5 to 2.0 kg per ton to prevent ongoing toxic intake.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <div class="card-grid">
+
+    <!-- PROTOCOL 5 -->
+    <div class="disease-card">
+      <div class="disease-card-header">
+        <div>
+          <h3 class="disease-name">5. Poor Shell Quality &amp; Skeletal Weakness</h3>
+          <p class="disease-signs">Clinical Presentation: Soft-shelled/cracked eggs, cage layer fatigue, brittle bones, tibial dyschondroplasia, mineral assimilation gap.</p>
+        </div>
+        <span class="badge badge-primary">Condition ID: shell_bone</span>
+      </div>
+      <div class="product-row">
+        <div class="product-box primary-box">
+          <div class="product-box-title">
+            <span>Primary: Vital Frame (Liquid Calcium &amp; Phytase Activator)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Organic Calcium, Phosphorus, Vitamin D3, Zinc, Magnesium, Phytase.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 2.5 Litres of drinking water (0.40 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Afternoon / evening consumption window.</div>
+          <div class="param-line"><span class="param-label">Duration &amp; Pack:</span> 5 consecutive days &bull; 5,000 ml Bottle.</div>
+          <div class="param-line"><span class="param-label">Mode of Action:</span> Supplies rapidly absorbable chelated calcium synchronized with evening oviductal eggshell calcification; phytase unlocks bound phosphorus.</div>
+        </div>
+        <div class="product-box companion-box">
+          <div class="product-box-title">
+            <span>Companion: Topvit (Multivitamin &amp; Mineral Complex)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> High-potency ADEK multivitamin formula.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 4 Litres of water (0.25 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Morning water intake.</div>
+          <div class="param-line"><span class="param-label">Clinical Indication:</span> Supplies Vitamin D3 and transport co-factors required for active duodenal calcium binding protein (CaBP) synthesis.</div>
+        </div>
+      </div>
+      <div class="clinical-note">
+        <strong>Field Veterinary Note:</strong> Evening administration is critical for layer flocks, as >70% of eggshell calcification occurs during nighttime hours when gut passage is prolonged.
+      </div>
+    </div>
+
+    <!-- PROTOCOL 6 -->
+    <div class="disease-card">
+      <div class="disease-card-header">
+        <div>
+          <h3 class="disease-name">6. Vaccination Stress &amp; Immune Recovery</h3>
+          <p class="disease-signs">Clinical Presentation: Post-vaccination respiratory reaction, delayed seroconversion, low HI/ELISA titers, immunosuppressive stress.</p>
+        </div>
+        <span class="badge badge-primary">Condition ID: vaccine_immunity</span>
+      </div>
+      <div class="product-row">
+        <div class="product-box primary-box">
+          <div class="product-box-title">
+            <span>Primary: Immunit Z (Avian Immune Booster &amp; Zinc Chelate)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Lysozyme 500,000 mg, Garlic Extract, Echinacea, Vit C, Omega 3, Vit E, Nucleotides, Selenium, Vit A, Zinc Chelate.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 4 Litres of drinking water (0.25 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Morning water intake for 6 to 8 hours consumption.</div>
+          <div class="param-line"><span class="param-label">Duration &amp; Pack:</span> 4 consecutive days &bull; 1,000 ml Bottle.</div>
+          <div class="param-line"><span class="param-label">Mode of Action:</span> Lysozymes cleave peptidoglycan walls into antigenic fragments for presentation to B/T lymphocytes; zinc chelate drives clonal expansion.</div>
+        </div>
+        <div class="product-box companion-box">
+          <div class="product-box-title">
+            <span>Companion: Topvit (Multivitamin &amp; Amino Acids)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Complete B-complex, vitamins A, D3, E, amino acid blend.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 4 Litres of water (0.25 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Afternoon drinking cycle.</div>
+          <div class="param-line"><span class="param-label">Clinical Indication:</span> Provides essential branch-chain amino acids and co-enzymes needed for rapid immunoglobulin protein assembly.</div>
+        </div>
+      </div>
+      <div class="clinical-note">
+        <strong>Field Veterinary Note:</strong> Administer 1 day prior to vaccination and continue for 3 days post-vaccination to achieve maximal antibody titers and eliminate vaccine rolling reactions.
+      </div>
+    </div>
+
+    <!-- PROTOCOL 7 -->
+    <div class="disease-card">
+      <div class="disease-card-header">
+        <div>
+          <h3 class="disease-name">7. Comprehensive Viral Challenges</h3>
+          <p class="disease-signs">Clinical Presentation: Sudden mortality spike, huddling, severe depression, Infectious Bursal Disease (IBD), EDS, Angara, IBH outbreaks.</p>
+        </div>
+        <span class="badge badge-primary">Condition ID: viral_challenge</span>
+      </div>
+      <div class="product-row">
+        <div class="product-box primary-box">
+          <div class="product-box-title">
+            <span>Primary: MLC 360 (Anti-Viral &amp; Cellular Defense Complex)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Synergistic phytogenic bio-actives, antiviral polyphenols, macrophage stimulants.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 2.5 Litres of drinking water (0.40 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Continuous morning intake for 8 hours.</div>
+          <div class="param-line"><span class="param-label">Duration &amp; Pack:</span> 5 consecutive days &bull; 25,000 ml Jerrycan.</div>
+          <div class="param-line"><span class="param-label">Mode of Action:</span> Interferes with viral envelope attachment, stimulates macrophage phagocytic activity, and curbs inflammatory cytokine storms.</div>
+        </div>
+        <div class="product-box companion-box">
+          <div class="product-box-title">
+            <span>Companion: Immunit Z (Immune Booster &amp; Zinc Chelate)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Lysozyme, Echinacea, Nucleotides, Zinc Chelate, Vitamin C &amp; E.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 4 Litres of water (0.25 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Afternoon drinking cycle.</div>
+          <div class="param-line"><span class="param-label">Clinical Indication:</span> Supplies cellular nucleotides and lysozymes to stimulate leukocyte proliferation and preserve bursal architecture.</div>
+        </div>
+      </div>
+      <div class="clinical-note">
+        <strong>Field Veterinary Note:</strong> Initiate at the earliest clinical indicator (fever spike, feed withdrawal, huddling) to curtail mortality curves before systemic organ damage ensues.
+      </div>
+    </div>
+
+    <!-- PROTOCOL 8 -->
+    <div class="disease-card">
+      <div class="disease-card-header">
+        <div>
+          <h3 class="disease-name">8. Renal Congestion &amp; Urate Gout</h3>
+          <p class="disease-signs">Clinical Presentation: Enlarged pale kidneys, visceral urate deposits on heart/liver, articular gout, post-sulfa nephrotoxicity, chalky droppings.</p>
+        </div>
+        <span class="badge badge-primary">Condition ID: renal_congestion</span>
+      </div>
+      <div class="product-row">
+        <div class="product-box primary-box">
+          <div class="product-box-title">
+            <span>Primary: Renoguard Flush (Renal Diuretic Oral Powder)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Hexamine, Ammonium Chloride, Potassium Citrate, Vitamin K3, Sorbitol.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 gram per 2.5 Litres of drinking water (0.40 g/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Morning drinking water; ensure unrestricted water flow.</div>
+          <div class="param-line"><span class="param-label">Duration &amp; Pack:</span> 4 consecutive days &bull; 1,000 g Pack.</div>
+          <div class="param-line"><span class="param-label">Mode of Action:</span> Hexamine sanitizes urinary tubules; ammonium chloride/potassium citrate solubilizes insoluble urate precipitates for rapid voiding.</div>
+        </div>
+        <div class="product-box companion-box">
+          <div class="product-box-title">
+            <span>Companion: Frost (Electrolyte &amp; Osmoregulatory Solution)</span>
+          </div>
+          <div class="param-line"><span class="param-label">Composition:</span> Potassium Chloride, Sodium Citrate, Betaine, Vitamin C.</div>
+          <div class="param-line"><span class="param-label">Dose Rate:</span> 1 ml per 3 Litres of water (0.33 ml/L).</div>
+          <div class="param-line"><span class="param-label">Administration:</span> Afternoon hydration cycle.</div>
+          <div class="param-line"><span class="param-label">Clinical Indication:</span> Restores systemic osmotic balance, corrects metabolic acidosis, and prevents cellular dehydration during diuresis.</div>
+        </div>
+      </div>
+      <div class="clinical-note">
+        <strong>Field Veterinary Note:</strong> Ensure adequate water pressure across all nipples. Uninterrupted water intake is mandatory during Renoguard administration so birds can freely flush dissolved urates.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- SECTION 4: ENGINE ARCHITECTURE & FORMULAS -->
+  <div class="section-title">
+    <span>4. Mathematical Engine Architecture &amp; Selection Formulas</span>
+    <span class="badge badge-primary">Algorithmic Basis</span>
+  </div>
+  <div class="section-desc">Detailed mathematical breakdown of water intake estimations, duration scaling, dosing calculations, and packaging rounding rules.</div>
+
+  <!-- SUBSECTION A: WATER INTAKE -->
+  <div class="formula-card">
+    <div class="formula-title">Step 1: Bird Category Intake Baseline &amp; Physiological Clamping</div>
+    <p style="margin: 4px 0 8px 0; font-size: 12px; color: #475569;">
+      Each avian category possesses an established baseline water consumption constant ($C_{category}$) in ml per kilogram of live body weight per 24 hours:
+    </p>
+    <table style="width: 70%; margin-bottom: 8px;">
+      <thead>
+        <tr>
+          <th>Bird Category</th>
+          <th>Intake Constant ($C_{category}$)</th>
+          <th>Clamping Range</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Broiler</strong></td><td>180 ml / kg / day</td><td>60 ml min – 450 ml max</td></tr>
+        <tr><td><strong>Layer</strong></td><td>190 ml / kg / day</td><td>60 ml min – 450 ml max</td></tr>
+        <tr><td><strong>Breeder</strong></td><td>160 ml / kg / day</td><td>60 ml min – 450 ml max</td></tr>
+        <tr><td><strong>Desi (Indigenous)</strong></td><td>150 ml / kg / day</td><td>60 ml min – 450 ml max</td></tr>
+      </tbody>
+    </table>
+    <div class="formula-math">
+      PerBirdWater (ml) = Clamp( round( BodyWeight_kg &times; C_category ), Min: 60 ml, Max: 450 ml )
+    </div>
+    <div class="formula-math">
+      DailyFlockWater (Litres) = round( ( FlockCount &times; PerBirdWater_ml ) / 1000 )
+    </div>
+  </div>
+
+  <!-- SUBSECTION B: CYCLE WATER -->
+  <div class="formula-card">
+    <div class="formula-title">Step 2: Administration Duration Scaling &amp; Manual Override</div>
+    <p style="margin: 4px 0 8px 0; font-size: 12px; color: #475569;">
+      Therapeutic water administration is rarely 24 hours. When an administration window ($H$ hours) is chosen (e.g. 6 to 8 hours for morning dosing or 7 hours for peak heat), the water volume is scaled proportionally:
+    </p>
+    <div class="formula-math">
+      CycleWater (Litres) = max( round( ( DailyFlockWater &times; H ) / 24 ), 1 )
+    </div>
+    <p style="margin: 6px 0 2px 0; font-size: 11.5px; color: #475569;">
+      <strong>Manual Tank Override:</strong> If a farmer enters an exact known header tank capacity ($ManualWater$), the cycle water equals the manual value, and effective 24-hour daily water is back-calculated:
+    </p>
+    <div class="formula-math">
+      EffectiveDailyWater (Litres) = max( round( ( ManualWater &times; 24 ) / H ), 1 )
+    </div>
+  </div>
+
+  <!-- SUBSECTION C: MEDICATION QUANTITY -->
+  <div class="formula-card">
+    <div class="formula-title">Step 3: Medication Dosages &amp; Pack Rounding Calculations</div>
+    <p style="margin: 4px 0 8px 0; font-size: 12px; color: #475569;">
+      Using the validated dose-per-litre rate ($D_{primary}$) and course duration ($CourseDays$), product quantities are computed:
+    </p>
+    <div class="formula-math">
+      DailyQuantity (ml or g) = max( round( DailyFlockWater &times; DosePerLiter ), 1 )
+    </div>
+    <div class="formula-math">
+      CycleQuantity (ml or g) = max( round( CycleWater &times; DosePerLiter ), 1 )
+    </div>
+    <div class="formula-math">
+      TotalCourseQuantity = ( DurationHours &gt; 0 ) ? CycleQuantity : ( DailyQuantity &times; CourseDays )
+    </div>
+    <div class="formula-math">
+      PacksRequired = max( ceil( TotalCourseQuantity / StandardPackSize ), 1 )
+    </div>
+    <p style="margin: 4px 0 0 0; font-size: 11.5px; color: #475569;">
+      <em>Note: Complementary companion products utilize identical scaling with their corresponding dose rate ($D_{companion}$).</em>
+    </p>
+  </div>
+
+  <!-- SECTION 5: WORKED FLOCK EXAMPLES -->
+  <div class="section-title">
+    <span>5. Verified Step-by-Step Field Scenarios</span>
+    <span class="badge badge-primary">Calculated Cases</span>
+  </div>
+  <div class="section-desc">Three realistic field test cases demonstrating the mathematical output of the calculator engine for senior verification.</div>
+
+  <!-- CASE 1 -->
+  <div class="example-box">
+    <div class="example-header">
+      <span>CASE 1: Commercial Broiler Flock &bull; Respiratory Distress / CRD</span>
+      <span class="badge badge-primary">10,000 Birds @ 1.80 kg</span>
+    </div>
+    <div class="example-steps">
+      <div>
+        <div class="example-col-title">1. Water Intake</div>
+        &bull; Category: Broiler (180 ml/kg)<br>
+        &bull; Per Bird: 1.8 &times; 180 = <strong>324 ml/day</strong><br>
+        &bull; 24-hr Flock Water: <strong>3,240 Litres</strong><br>
+        &bull; Admin Window: <strong>8 Hours</strong><br>
+        &bull; 8-hr Cycle Water: (3240 &times; 8)/24 = <strong>1,080 Litres</strong>
+      </div>
+      <div>
+        <div class="example-col-title">2. Primary (CRD Mint)</div>
+        &bull; Regimen: 1 ml / 4 L (0.25 ml/L)<br>
+        &bull; 8-hr Cycle Dose: 1080 &times; 0.25 = <strong>270 ml</strong><br>
+        &bull; Daily Equivalent: 3240 &times; 0.25 = <strong>810 ml</strong><br>
+        &bull; 4-Day Course: 810 &times; 4 = <strong>3,240 ml</strong><br>
+        &bull; Pack: 1,000 ml Bottle &rarr; <strong>4 Bottles</strong>
+      </div>
+      <div>
+        <div class="example-col-title">3. Companion (Acido Forte)</div>
+        &bull; Regimen: 1 ml / 3 L (0.33 ml/L)<br>
+        &bull; Afternoon Cycle (8-hr = 1080 L)<br>
+        &bull; Cycle Dose: 1080 &times; 0.33 = <strong>356 ml</strong><br>
+        &bull; Daily Equivalent: 3240 &times; 0.33 = <strong>1,069 ml</strong><br>
+        &bull; Indication: Prevents secondary E. coli
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2 -->
+  <div class="example-box">
+    <div class="example-header">
+      <span>CASE 2: Commercial Layer Flock &bull; Peak Summer Heat Stress</span>
+      <span class="badge badge-primary">5,000 Birds @ 1.90 kg</span>
+    </div>
+    <div class="example-steps">
+      <div>
+        <div class="example-col-title">1. Water Intake</div>
+        &bull; Category: Layer (190 ml/kg)<br>
+        &bull; Per Bird: 1.9 &times; 190 = <strong>361 ml/day</strong><br>
+        &bull; 24-hr Flock Water: <strong>1,805 Litres</strong><br>
+        &bull; Admin Window: <strong>7 Hours</strong> (10am-5pm)<br>
+        &bull; 7-hr Cycle Water: (1805 &times; 7)/24 = <strong>526 Litres</strong>
+      </div>
+      <div>
+        <div class="example-col-title">2. Primary (Frost)</div>
+        &bull; Regimen: 1 ml / 3 L (0.333 ml/L)<br>
+        &bull; 7-hr Cycle Dose: 526 &times; 0.333 = <strong>175 ml</strong><br>
+        &bull; Daily Equivalent: 1805 &times; 0.333 = <strong>601 ml</strong><br>
+        &bull; 4-Day Course: 601 &times; 4 = <strong>2,404 ml</strong><br>
+        &bull; Pack: 5,000 ml Bottle &rarr; <strong>1 Bottle</strong>
+      </div>
+      <div>
+        <div class="example-col-title">3. Companion (Acido Forte)</div>
+        &bull; Regimen: 1 ml / 3 L (0.33 ml/L)<br>
+        &bull; Morning Cycle (6:00 AM – 10:00 AM)<br>
+        &bull; Morning Dose (4-hr = 301 L): <strong>100 ml</strong><br>
+        &bull; 24-hr Equivalent: <strong>596 ml</strong><br>
+        &bull; Indication: Reverses alkalosis
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 3 -->
+  <div class="example-box">
+    <div class="example-header">
+      <span>CASE 3: Starter Broiler Flock &bull; Gut Health &amp; Enteritis Scour</span>
+      <span class="badge badge-primary">20,000 Birds @ 0.60 kg</span>
+    </div>
+    <div class="example-steps">
+      <div>
+        <div class="example-col-title">1. Water Intake</div>
+        &bull; Category: Broiler (180 ml/kg)<br>
+        &bull; Per Bird: 0.6 &times; 180 = <strong>108 ml/day</strong><br>
+        &bull; 24-hr Flock Water: <strong>2,160 Litres</strong><br>
+        &bull; Admin Window: <strong>24 Hours Continuous</strong><br>
+        &bull; Cycle Water: <strong>2,160 Litres</strong>
+      </div>
+      <div>
+        <div class="example-col-title">2. Primary (CS Guard 20)</div>
+        &bull; Regimen: 1 ml / 2.5 L (0.40 ml/L)<br>
+        &bull; 24-hr Daily Dose: 2160 &times; 0.40 = <strong>864 ml</strong><br>
+        &bull; 5-Day Course: 864 &times; 5 = <strong>4,320 ml</strong><br>
+        &bull; Pack: 5,000 ml Bottle &rarr; <strong>1 Bottle</strong><br>
+        &bull; Residual Safety Pack: 680 ml
+      </div>
+      <div>
+        <div class="example-col-title">3. Companion (Topvit)</div>
+        &bull; Regimen: 1 ml / 4 L (0.25 ml/L)<br>
+        &bull; Afternoon / Recovery Intake<br>
+        &bull; Daily Dose: 2160 &times; 0.25 = <strong>540 ml</strong><br>
+        &bull; 5-Day Course: <strong>2,700 ml</strong><br>
+        &bull; Indication: Re-epithelializes villi
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: SENIOR SIGN-OFF & VERIFICATION FORM -->
+  <div class="section-title">
+    <span>6. Senior Technical Review &amp; Sign-Off Verification</span>
+    <span class="badge badge-primary">Formal Endorsement</span>
+  </div>
+  <div class="section-desc">To be completed by Senior Veterinary Officers, Technical Formulators, or Clinical Review Directors prior to mobile app store release.</div>
+
+  <table class="signoff-table">
+    <tbody>
+      <tr>
+        <td style="width: 25%;"><strong>Reviewer Full Name:</strong></td>
+        <td style="width: 35%;"></td>
+        <td style="width: 15%;"><strong>Date:</strong></td>
+        <td style="width: 25%;"></td>
+      </tr>
+      <tr>
+        <td><strong>Designation / Title:</strong></td>
+        <td></td>
+        <td><strong>Department:</strong></td>
+        <td>Veterinary &amp; Technical Services</td>
+      </tr>
+      <tr>
+        <td><strong>Clinical Review Status:</strong></td>
+        <td colspan="3">
+          <label style="margin-right: 20px;"><input type="checkbox"> <strong>APPROVED AS SPECIFIED</strong> (All regimens &amp; math confirmed)</label>
+          <label style="margin-right: 20px;"><input type="checkbox"> <strong>APPROVED WITH AMENDMENTS</strong></label>
+          <label><input type="checkbox"> <strong>REVISION REQUESTED</strong></label>
+        </td>
+      </tr>
+      <tr>
+        <td style="height: 60px; vertical-align: top;"><strong>Reviewer Remarks &amp; Feedback:</strong></td>
+        <td colspan="3" style="vertical-align: top; color: #64748B;">
+          <em>Record any specific dosage adjustment, water consumption constant recommendation, or product note amendments here:</em>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Authorized Signature &amp; Stamp:</strong></td>
+        <td colspan="3">
+          <div class="sign-box"></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- FOOTER -->
+  <div class="footer-note">
+    &copy; Merlin Life Care &bull; Head Office: Multan, Punjab, Pakistan &bull; Landline: +92 61 2276967 &bull; Technical Desk: +92 300 7387789 &bull; Email: merlinlifecare@outlook.com &bull; Confidential Internal Review Document
+  </div>
+
+</body>
+</html>

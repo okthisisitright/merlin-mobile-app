@@ -1,0 +1,16 @@
+export const companyInfo = {
+  name: 'Merlin Life Care',
+  tagline: 'Poultry health, simplified.',
+  subheading: 'Poultry products and practical field support.',
+  officialLandline: '+92 61 2276967',
+  displayLandline: '+92 61 2276967',
+  technicalDeskWhatsApp: '+92 300 7387789',
+  technicalDeskPhone: '+92 300 7387789',
+  officialEmail: 'merlinlifecare@outlook.com',
+  websiteUrl: 'https://merlinlifecare.com',
+  instagram: '@merlinlifecare',
+  facebook: 'Merlin Life Care',
+  instagramUrl: 'https://instagram.com/merlinlifecare',
+  facebookUrl: 'https://facebook.com/merlinlifecare',
+  headOfficeAddress: 'Multan, Punjab, Pakistan',
+};
